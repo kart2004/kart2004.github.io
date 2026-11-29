@@ -1,5 +1,5 @@
 // Typewriter effect
-const words = ["Machine Learning Engineer", "AI Researcher", "Software Engineer"];
+const words = ["Machine Learning Engineer", "ML Researcher", "Software Engineer"];
 let i = 0;
 let timer;
 
