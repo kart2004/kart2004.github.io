@@ -4,10 +4,12 @@ let i = 0;
 let timer;
 
 function typingEffect() {
+    const el = document.getElementById('typewriter');
+    if (!el) return;
     let word = words[i].split("");
     var loopTyping = function() {
         if (word.length > 0) {
-            document.getElementById('typewriter').innerHTML += word.shift();
+            el.innerHTML += word.shift();
         } else {
             deletingEffect();
             return false;
@@ -18,11 +20,13 @@ function typingEffect() {
 }
 
 function deletingEffect() {
+    const el = document.getElementById('typewriter');
+    if (!el) return;
     let word = words[i].split("");
     var loopDeleting = function() {
         if (word.length > 0) {
             word.pop();
-            document.getElementById('typewriter').innerHTML = word.join("");
+            el.innerHTML = word.join("");
         } else {
             if (words.length > (i + 1)) {
                 i++;
@@ -40,6 +44,7 @@ function deletingEffect() {
 // Navbar scroll effect
 window.addEventListener('scroll', () => {
     const nav = document.getElementById('navbar');
+    if (!nav) return;
     if (window.scrollY > 50) {
         nav.classList.add('navbar-scrolled', 'py-2');
         nav.classList.remove('py-4');
@@ -53,20 +58,51 @@ window.addEventListener('scroll', () => {
 const btn = document.getElementById('mobile-menu-btn');
 const menu = document.getElementById('mobile-menu');
 
-btn.addEventListener('click', () => {
-    menu.classList.toggle('hidden');
-});
-
-// Close mobile menu on click
-menu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        menu.classList.add('hidden');
+if (btn && menu) {
+    btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
     });
-});
 
-// Start typewriter effect
+    menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+        });
+    });
+}
+
+// Research archive category filter (research.html)
+function initResearchFilters() {
+    const filterButtons = document.querySelectorAll('.research-filter-btn');
+    const sections = document.querySelectorAll('[data-section]');
+    if (!filterButtons.length) return;
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.getAttribute('data-filter');
+
+            filterButtons.forEach(b => {
+                b.classList.remove('bg-primary', 'text-white');
+                b.classList.add('bg-gray-800/80', 'text-gray-300', 'border', 'border-gray-700');
+            });
+            button.classList.add('bg-primary', 'text-white');
+            button.classList.remove('bg-gray-800/80', 'text-gray-300', 'border', 'border-gray-700');
+
+            sections.forEach(sec => {
+                const secType = sec.getAttribute('data-section');
+                if (filter === 'all' || filter === secType) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+        });
+    });
+}
+
+// Initialize scripts
 document.addEventListener('DOMContentLoaded', () => {
     typingEffect();
-    // Initialize navbar state
-    document.getElementById('navbar').classList.add('py-4');
+    initResearchFilters();
+    const nav = document.getElementById('navbar');
+    if (nav) nav.classList.add('py-4');
 });

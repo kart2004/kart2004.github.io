@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research - Karthik Prakash</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        primary: '#c41230', // CMU Red
+                        accent: '#ff2a4b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-gray-300 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-white tracking-wider">KP<span class="text-primary">.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#about" class="text-sm font-medium hover:text-primary transition-colors">About</a>
+                    <a href="research.html" class="text-sm font-medium text-primary transition-colors">Research</a>
+                    <a href="index.html#experience" class="text-sm font-medium hover:text-primary transition-colors">Experience</a>
+                    <a href="index.html#projects" class="text-sm font-medium hover:text-primary transition-colors">Projects</a>
+                    <a href="index.html#publications" class="text-sm font-medium hover:text-primary transition-colors">Publications</a>
+                    <a href="index.html#skills" class="text-sm font-medium hover:text-primary transition-colors">Skills</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darker border-b border-gray-800">
+            <a href="index.html#about" class="block px-4 py-2 text-sm hover:text-primary">About</a>
+            <a href="research.html" class="block px-4 py-2 text-sm text-primary font-medium">Research</a>
+            <a href="index.html#experience" class="block px-4 py-2 text-sm hover:text-primary">Experience</a>
+            <a href="index.html#projects" class="block px-4 py-2 text-sm hover:text-primary">Projects</a>
+            <a href="index.html#publications" class="block px-4 py-2 text-sm hover:text-primary">Publications</a>
+            <a href="index.html#skills" class="block px-4 py-2 text-sm hover:text-primary">Skills</a>
+        </div>
+    </nav>
+
+    <!-- Research Header -->
+    <header class="pt-32 pb-14 bg-darker border-b border-gray-900 relative overflow-hidden">
+        <div class="glow-bg absolute top-0 left-1/4 w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+        <div class="glow-bg absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-primary transition-colors mb-6">
+                <i class="fas fa-arrow-left text-xs"></i> Back to Main Portfolio
+            </a>
+            <p class="text-primary font-semibold tracking-wide uppercase text-xs mb-2">Carnegie Mellon University &bull; Research Archive</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">Research Works &amp; Publications</h1>
+            <p class="text-gray-400 max-w-3xl leading-relaxed mb-8">
+                A complete archive of my directed studies, CMU systems &amp; LLM post-training research, peer-reviewed publications, and prior engineering projects—with abstracts, papers, proposals, code, and presentation decks.
+            </p>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap gap-3" id="research-filters">
+                <button type="button" data-filter="all" class="research-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-primary text-white transition-all">
+                    All Works (10)
+                </button>
+                <button type="button" data-filter="cmu" class="research-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800/80 text-gray-300 hover:text-white border border-gray-700 transition-all">
+                    CMU Research (3)
+                </button>
+                <button type="button" data-filter="published" class="research-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800/80 text-gray-300 hover:text-white border border-gray-700 transition-all">
+                    Published Papers (4)
+                </button>
+                <button type="button" data-filter="previous" class="research-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800/80 text-gray-300 hover:text-white border border-gray-700 transition-all">
+                    Previous Projects (3)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Research List -->
+    <main class="py-16 bg-dark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+            <!-- SECTION 1: CMU RESEARCH & DIRECTED STUDY -->
+            <section id="cmu-research" data-section="cmu">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="section-title mb-0">CMU Research &amp; Directed Study</h2>
+                </div>
+
+                <div class="space-y-8">
+
+                    <!-- 1. Directed Study: Extending MT Metrics to 200 Languages -->
+                    <article id="walar" data-category="cmu" class="research-item card p-8 rounded-2xl border-l-4 border-l-primary">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-primary/15 text-primary border border-primary/30 rounded-full text-xs font-semibold uppercase tracking-wider">Directed Study &bull; Featured</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-medium">CMU Li Lab &bull; Jul 2026 – Present</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Extending Multilingual Translation Metrics &amp; GRPO to ~200 Languages (Extending WALAR)</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            <span class="text-gray-200 font-medium">Karthik Prakash</span> &bull; Advised by <span class="text-gray-200">Prof. Lei Li</span> &bull; Carnegie Mellon University, Language Technologies Institute / Li Lab
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Overview &amp; Abstract</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Building on WALAR (ACL 2026), this directed study develops a massively multilingual machine translation evaluator built on Gemma 4 to scale reliable translation quality estimation and RL post-training toward ~200 languages without parallel data. Using synthetic preference distillation and adversarial negative pairs to target failure modes such as omissions and low-resource data scarcity, the evaluator mitigates low-resource reward-hacking and outperforms all open-weight WMT26 baselines. After verifying generalization on unseen languages, we integrate the evaluator directly into a Group Relative Policy Optimization (GRPO) training pipeline to improve translation quality across low-resource language pairs.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">Gemma 4</span>
+                            <span class="badge">GRPO</span>
+                            <span class="badge">Multilingual MT (~200 Languages)</span>
+                            <span class="badge">Quality Estimation</span>
+                            <span class="badge">Synthetic Preference Distillation</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://docs.google.com/presentation/d/1b-oeUdwemDjI649qYkZWgsBBT_PJCjrzCK8UHFSEy30/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-display"></i> Most Recent Slides (PPT)
+                            </a>
+                            <a href="https://docs.google.com/presentation/d/1TlBpDQyPg6gEHwpTKeQtlNhwgQfWmSkGxvqn4JpF0e4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-sm font-medium transition-colors">
+                                <i class="fas fa-chalkboard"></i> Intro Slides (PPT)
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 2. Remember While You Reinforce -->
+                    <article id="remember-rl" data-category="cmu" class="research-item card p-8 rounded-2xl border-l-4 border-l-blue-500">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-500/15 text-blue-400 border border-blue-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">CMU Research</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-medium">LLM Post-Training &amp; Retention</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Remember While You Reinforce: Training Choices and Forgetting in LLM Post-Training</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            Prajwal Kadri, Akshay Honnavali, <span class="text-gray-200 font-medium">Karthik Prakash</span> &bull; Advised by <span class="text-gray-200">Prof. Ippolito</span> &amp; <span class="text-gray-200">Prof. Diaz</span> &bull; Carnegie Mellon University
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Abstract</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Modern LLMs are often pre-trained for one task and fine-tuned to fit the required particular needs. Several studies point out that in doing so, the models fit very well for the new task while forgetting or performing poorly on the previously pretrained task. There have been several methods employed to reduce this forgetfulness, wherein reinforcement learning provided the best results. Our research topic is motivated by work that studied the effect of on-policy RL on forgetfulness and KL divergence. In this study we compared off-policy RL techniques across various degrees of staleness with on-policy RL and supervised fine-tuning (SFT). We also compared AdamW with stochastic gradient descent by running our experiments with both these optimizers under various learning rates. Across chemistry and mathematics experiments, GRPO generally preserved better retention of prior capabilities (4–10&times; less forgetting than SFT). Increasing rollout staleness maintained low forgetting but also had lower accuracies on the new tasks; however, stale rollouts improved training stability. SGD showed no consistent retention advantage over AdamW at matched accuracy. Forward KL wasn't able to predict forgetting consistently over methods and different design choices. These findings suggest that GRPO's retention advantage can persist with staleness.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">GRPO vs. SFT</span>
+                            <span class="badge">Off-Policy Rollout Staleness</span>
+                            <span class="badge">Catastrophic Forgetting</span>
+                            <span class="badge">AdamW vs. SGD</span>
+                            <span class="badge">verl</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="assets/papers/remember_while_you_reinforce_paper.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-file-pdf"></i> Paper (ACL Format PDF)
+                            </a>
+                            <a href="assets/papers/remember_while_you_reinforce_proposal.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-sm font-medium transition-colors">
+                                <i class="fas fa-file-lines"></i> Project Proposal (PDF)
+                            </a>
+                            <a href="assets/slides/remember_while_you_reinforce_final.pptx" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-sm font-medium transition-colors">
+                                <i class="fas fa-file-powerpoint"></i> Final Demo Slides (.pptx)
+                            </a>
+                            <a href="assets/slides/remember_while_you_reinforce_intro.pptx" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-sm font-medium transition-colors">
+                                <i class="fas fa-chalkboard"></i> Intro Slides (.pptx)
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 3. Adaptive Sparse Attention and KV Caching -->
+                    <article id="sparse-attention" data-category="cmu" class="research-item card p-8 rounded-2xl border-l-4 border-l-purple-500">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-purple-500/15 text-purple-400 border border-purple-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">CMU DL Systems Research</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-medium">GPU Kernels &amp; Inference</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Adaptive Sparse Attention and KV Caching in Needle</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            <span class="text-gray-200 font-medium">Karthik Prakash</span> &bull; Deep Learning Systems &bull; Carnegie Mellon University
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Overview &amp; Abstract</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Standard Transformer decoding reads every cached KV block even when sparse attention assigns exact zeros. We implement trainable adaptive sparse attention (entmax-1.5) and exact lossless KV-cache page skipping inside Needle's CUDA GPU backend. Our fused AdaSplash-2-style forward/backward CUDA kernel eliminates quadratic attention intermediates, cutting peak temporary GPU memory by 62&times; vs. dense Softmax at 1K tokens (1.11 MB vs. 68.42 MB) while running 2.3&times; faster than fused Softmax. For decoding, a smart page selector uses exact per-page min/max key bounds alongside shared paging (PagePool) and eviction baselines (Quest, SnapKV) to skip irrelevant KV blocks before reading them from GPU memory—achieving up to a 19&times; speedup on 8K-token grouped-key L40S decoding with zero accuracy loss, and zeroing out 98.5% of individual attention weights on FineWeb-edu text within 2% prediction error.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">CUDA</span>
+                            <span class="badge">Entmax-1.5</span>
+                            <span class="badge">Fused Attention Kernels</span>
+                            <span class="badge">Paged KV Caching</span>
+                            <span class="badge">Needle</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://colab.research.google.com/drive/1wRD049U0Gt0EN1zJEuCgNgjWuWubVkoU?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-code"></i> Colab Code &amp; Report
+                            </a>
+                            <a href="assets/slides/adaptive_sparse_attention_demo.pptx" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-sm font-medium transition-colors">
+                                <i class="fas fa-file-powerpoint"></i> Demo Slides (.pptx)
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: PUBLISHED & ACCEPTED PAPERS -->
+            <section id="publications" data-section="published">
+                <h2 class="section-title">Published &amp; Accepted Papers</h2>
+
+                <div class="space-y-8">
+
+                    <!-- 4. VYUHA -->
+                    <article id="vyuha" data-category="published" class="research-item card p-8 rounded-2xl border-l-4 border-l-primary">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-primary/15 text-primary border border-primary/30 rounded-full text-xs font-semibold uppercase tracking-wider">ACM CCS 2026 &bull; First Author</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-medium">THWS Germany Research Internship</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">VYUHA: EDR Evasion via Deep RL-Guided Adversarial Orchestration</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            <span class="text-gray-200 font-medium">Karthik Prakash</span> (First Author) &bull; Technical University of Applied Sciences (THWS), Würzburg, Germany
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Summary</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Introduces a scalable C++/Python Deep Q-Network (DQN) adversarial orchestration framework that models complex endpoint attack sequences as a Markov Decision Process to automate enterprise Endpoint Detection and Response (EDR) red-teaming. Evaluated across five commercial enterprise EDR products (including SentinelOne), the framework exposed detection blind spots across all five systems (26.6% mean detection rate and 100% evasion rate) and demonstrated cross-product policy transfer that converged in roughly one-quarter of the episodes required to train from scratch.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">Deep RL / DQN</span>
+                            <span class="badge">Adversarial Security</span>
+                            <span class="badge">Transfer Learning</span>
+                            <span class="badge">C++ / Python</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://drive.google.com/file/d/1sLLFWBW158rhWcD23DCeQjGyjSxHcI9g/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-file-pdf"></i> Paper / Preprint (PDF)
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 5. DL for Dementia Detection -->
+                    <article id="dementia-dl" data-category="published" class="research-item card p-8 rounded-2xl border-l-4 border-l-blue-500">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-500/15 text-blue-400 border border-blue-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">IEEE CMSS 2025 &bull; First Author</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">DL for Dementia Detection using Non-Invasive Data &amp; Genetic Risk</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            <span class="text-gray-200 font-medium">Karthik Prakash</span> (First Author) &bull; 2025 International Conference on Modern Sustainable Systems (IEEE CMSS)
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Summary</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Investigates deep learning and machine learning methodologies for early, non-invasive diagnosis of Alzheimer's disease and dementia. Evaluates multi-source fusion architectures that integrate non-invasive modalities—including neuroimaging, cognitive scores, speech patterns, and motor indicators—alongside genetic risk markers such as APOE under systematic review protocols.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">Deep Learning</span>
+                            <span class="badge">Multimodal Fusion</span>
+                            <span class="badge">Medical AI</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://ieeexplore.ieee.org/abstract/document/11182459" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-external-link-alt"></i> IEEE Xplore
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 6. Pulse Point -->
+                    <article id="pulse-point" data-category="published" class="research-item card p-8 rounded-2xl border-l-4 border-l-purple-500">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-purple-500/15 text-purple-400 border border-purple-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">IEEE ICOCT 2025 &bull; First Author</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Pulse Point: Medical Data Intelligence for Human-Centric Interaction</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            <span class="text-gray-200 font-medium">Karthik Prakash</span>, Harshit N. Kothari, K. Sahit Reddy, Pratiba D. &bull; 2025 International Conference on Computing Technologies (IEEE ICOCT)
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Summary</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Introduces an AI-driven medical data intelligence framework bridging healthcare analytics with human-centric interaction. Applies natural language processing and machine learning pipelines to transform complex physiological and clinical health records into accessible, personalized, and actionable insights for patients and clinicians.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">Healthcare AI</span>
+                            <span class="badge">NLP</span>
+                            <span class="badge">Human-Centric Systems</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://ieeexplore.ieee.org/abstract/document/11118398" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-external-link-alt"></i> IEEE Xplore
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 7. Marine Mammals PAM -->
+                    <article id="marine-pam" data-category="published" class="research-item card p-8 rounded-2xl border-l-4 border-l-green-500">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-green-500/15 text-green-400 border border-green-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">IEEE ICAISS 2026</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Lightweight Machine Learning for Passive Acoustic Monitoring of Marine Mammals</h3>
+                        <p class="text-sm text-gray-400 mb-5">
+                            Divya Vijay, <span class="text-gray-200 font-medium">Karthik Prakash</span>, Mandava Sai Anirudh, N. S. Kashyap, Anala M. R. &bull; 4th International Conference on Augmented Intelligence and Sustainable Systems (IEEE ICAISS 2026)
+                        </p>
+
+                        <div class="bg-darker/80 border border-gray-800/80 rounded-xl p-5 mb-5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Summary</p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Develops lightweight machine learning models for passive acoustic monitoring (PAM) of marine mammals, enabling accurate detection and classification of underwater cetacean vocalizations under tight memory and compute constraints suitable for autonomous edge hydrophone deployments.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="badge">Edge ML</span>
+                            <span class="badge">Bioacoustics</span>
+                            <span class="badge">Passive Acoustic Monitoring</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://ieeexplore.ieee.org/document/11526672" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-accent text-white text-sm font-medium transition-colors">
+                                <i class="fas fa-external-link-alt"></i> IEEE Xplore
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: PREVIOUS RESEARCH & ENGINEERING WORK -->
+            <section id="previous-work" data-section="previous">
+                <h2 class="section-title">Previous Projects &amp; Capstone Work</h2>
+
+                <div class="space-y-8">
+
+                    <!-- 8. Honeywell Capstone -->
+                    <article id="honeywell" data-category="previous" class="research-item card p-8 rounded-2xl">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-semibold uppercase tracking-wider">Honeywell Capstone &bull; Aug 2025 – Nov 2025</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">ML-Driven Predictive Simulation Pipeline</h3>
+                        <p class="text-sm text-gray-400 mb-4">
+                            Designed deep learning surrogate models predicting compressor blade aerodynamic performance from 3D point cloud data, replacing expensive CFD simulations with fast ML-driven predictions and realizing efficiency improvements of up to 9.4% via reinforcement learning-based optimization.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="badge">Deep Learning</span>
+                            <span class="badge">3D Point Clouds</span>
+                            <span class="badge">Surrogate Modeling</span>
+                            <span class="badge">Reinforcement Learning</span>
+                        </div>
+                    </article>
+
+                    <!-- 9. Speech-Driven IR -->
+                    <article id="speech-ir" data-category="previous" class="research-item card p-8 rounded-2xl">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-semibold uppercase tracking-wider">Mar 2025 – Apr 2025</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Intelligent Speech-Driven Information Retrieval for Agricultural Knowledge</h3>
+                        <p class="text-sm text-gray-400 mb-4">
+                            Created a multimodal speech-to-text pipeline using Wav2Vec2-XLSR-53 yielding a 7.08% WER for complex multilingual query retrieval, integrated with Multilingual BERT embeddings and FAISS vector search for scalable, low-latency recall.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="badge">Python</span>
+                            <span class="badge">PyTorch</span>
+                            <span class="badge">Wav2Vec2-XLSR-53</span>
+                            <span class="badge">Multilingual BERT</span>
+                            <span class="badge">FAISS</span>
+                        </div>
+                    </article>
+
+                    <!-- 10. KG-Enhanced RAG -->
+                    <article id="kg-rag" data-category="previous" class="research-item card p-8 rounded-2xl">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-semibold uppercase tracking-wider">Nov 2024 – Feb 2025</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Knowledge Graph-Enhanced RAG System for Cyber Threat Intelligence</h3>
+                        <p class="text-sm text-gray-400 mb-4">
+                            Constructed a knowledge graph of 1,427 nodes and 2,543 relations via Neo4j and BERT embeddings to map threat data. Implemented a zero-shot LLaMA 3.1 RAG pipeline achieving an 87.2% hit rate, 91.4% relevancy score, and 0.84 MRR at 4.8 entities/query.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="badge">Python</span>
+                            <span class="badge">LLaMA 3.1</span>
+                            <span class="badge">Neo4j</span>
+                            <span class="badge">Pinecone</span>
+                            <span class="badge">BERT</span>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-10 border-t border-gray-900 text-center">
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="https://github.com/kart2004" target="_blank" class="text-gray-500 hover:text-white transition-colors" aria-label="GitHub">
+                <i class="fab fa-github text-2xl"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/karthik-prakash04/" target="_blank" class="text-gray-500 hover:text-white transition-colors" aria-label="LinkedIn">
+                <i class="fab fa-linkedin text-2xl"></i>
+            </a>
+            <a href="mailto:kprakas2@andrew.cmu.edu" class="text-gray-500 hover:text-white transition-colors" aria-label="CMU Email">
+                <i class="fas fa-envelope text-2xl"></i>
+            </a>
+        </div>
+        <p class="text-gray-500 text-xs mb-2">
+            <a href="mailto:kprakas2@andrew.cmu.edu" class="hover:text-gray-300 transition-colors">kprakas2@andrew.cmu.edu</a>
+            &bull;
+            <a href="mailto:Karthikprakash999@gmail.com" class="hover:text-gray-300 transition-colors">Karthikprakash999@gmail.com</a>
+        </p>
+        <p class="text-gray-600 text-sm">&copy; 2026 Karthik Prakash. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
